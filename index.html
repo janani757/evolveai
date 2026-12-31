@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvolveAI | AI Research Platform</title>
+
+<style>
+:root{
+    --bg:#080d18;
+    --panel:#111b2d;
+    --panel2:#17243a;
+    --line:#2a3a55;
+    --text:#edf3ff;
+    --muted:#9aabc5;
+    --purple:#8878ff;
+    --cyan:#50d8e8;
+    --green:#4ade80;
+    --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Segoe UI,Arial,sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px}
+.brand span{color:var(--cyan)}
+.primary{
+    background:linear-gradient(110deg,#7969ff,#27b8d0);
+    color:white;border:0;border-radius:10px;
+    padding:12px 18px;font-weight:700;
+}
+.secondary{
+    background:#202e47;color:var(--text);
+    border:1px solid var(--line);border-radius:9px;
+    padding:10px 14px;
+}
+.danger{
+    background:#512a39;color:#ffdce2;
+    border:1px solid #75404e;border-radius:8px;
+    padding:8px 11px;
+}
+input,textarea{
+    background:#0b1425;color:white;
+    border:1px solid var(--line);border-radius:10px;
+    padding:12px;width:100%;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--purple)}
+button:disabled{opacity:.5;cursor:wait}
+a{color:var(--cyan)}
+.panel{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:15px;padding:20px;margin-bottom:18px;
+}
+.panel h2{margin-top:0;font-size:20px}
+.small{font-size:12px;color:var(--muted)}
+.gradient{
+    background:linear-gradient(90deg,#a697ff,#53e0e8);
+    -webkit-background-clip:text;color:transparent;
+}
+
+/* HOMEPAGE */
+#homePage{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at 75% 20%,#28205d,transparent 34%),
+    radial-gradient(circle at 15% 80%,#103b50,transparent 30%),
+    var(--bg);
+}
+.nav{
+    height:76px;padding:0 7%;
+    display:flex;align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #26344d;
+}
+.nav-right{display:flex;align-items:center;gap:15px}
+.nav-right a{text-decoration:none;color:var(--muted)}
+.hero{
+    text-align:center;max-width:1000px;
+    margin:auto;padding:100px 20px 70px;
+}
+.eyebrow{
+    display:inline-block;padding:8px 14px;
+    border-radius:30px;background:#22294b;
+    color:#c0b8ff;font-size:13px;
+}
+.hero h1{
+    font-size:clamp(42px,7vw,76px);
+    line-height:1.08;letter-spacing:-3px;
+    margin:25px 0;
+}
+.hero p{
+    max-width:700px;margin:0 auto 30px;
+    color:var(--muted);font-size:18px;line-height:1.7;
+}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.features{
+    max-width:1100px;margin:0 auto 80px;padding:0 20px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.feature{
+    background:#111b2ddd;border:1px solid var(--line);
+    padding:22px;border-radius:15px;
+}
+.feature .emoji{font-size:29px}
+.feature p{color:var(--muted);line-height:1.6}
+
+/* AUTH */
+#authPage{
+    min-height:100vh;display:grid;place-items:center;padding:20px;
+    background:radial-gradient(circle at top,#29205d,transparent 40%),var(--bg);
+}
+.auth-card{
+    width:min(430px,100%);padding:32px;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;box-shadow:0 25px 80px #0008;
+}
+.auth-card .brand{text-align:center}
+.auth-card h2{text-align:center;margin:22px 0 8px}
+.auth-card .muted{text-align:center;margin-bottom:25px}
+.auth-card label{display:block;color:var(--muted);margin:12px 0 7px}
+.auth-card input{margin-bottom:5px}
+.auth-card .primary{width:100%;margin-top:18px}
+.auth-switch{text-align:center;color:var(--muted);margin-top:18px}
+.auth-switch a{cursor:pointer;color:var(--cyan)}
+
+/* DASHBOARD */
+#dashboard{min-height:100vh;display:flex}
+.sidebar{
+    width:270px;flex-shrink:0;
+    background:#0c1525;border-right:1px solid var(--line);
+    padding:20px;display:flex;flex-direction:column;
+}
+.side-brand{display:flex;align-items:center;justify-content:space-between}
+.new-chat{width:100%;margin:25px 0 20px}
+.history-heading{
+    color:var(--muted);font-size:12px;
+    letter-spacing:1px;margin:10px 0;
+}
+#historyList{overflow:auto;flex:1;min-height:100px}
+.history-item{
+    display:flex;align-items:center;gap:8px;
+    padding:11px;border-radius:9px;margin-bottom:5px;
+    cursor:pointer;color:#c9d5e8;font-size:13px;
+}
+.history-item:hover,.history-item.active{background:#202d45}
+.history-title{
+    flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.history-delete{
+    border:0;background:transparent;color:#ff9aaa;
+    padding:3px 5px;
+}
+.user-box{
+    border-top:1px solid var(--line);padding-top:15px;
+    display:flex;align-items:center;gap:9px;
+}
+.avatar{
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(130deg,#796bff,#34c8dc);
+    display:grid;place-items:center;font-weight:bold;
+}
+.user-info{flex:1;min-width:0}
+.user-info strong{display:block;overflow:hidden;text-overflow:ellipsis}
+.main{flex:1;min-width:0}
+.topbar{
+    height:70px;padding:0 25px;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:1px solid var(--line);
+}
+.main-content{max-width:1150px;margin:auto;padding:25px}
+.welcome{
+    background:linear-gradient(120deg,#211d4e,#103746);
+    border:1px solid #454174;border-radius:15px;
+    padding:20px;margin-bottom:18px;
+}
+.welcome h2{margin:0 0 8px}
+.question-area textarea{min-height:110px;resize:vertical}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.toggle{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+.toggle input{width:auto}
+.status{color:var(--cyan);font-size:13px;margin:12px 0;min-height:18px}
+.answer{
+    white-space:pre-wrap;line-height:1.8;
+    overflow-wrap:anywhere;color:#e5edff;
+}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.source{
+    padding:14px;border:1px solid var(--line);
+    background:#0b1425;border-radius:11px;margin:10px 0;
+    overflow-wrap:anywhere;
+}
+.source img,.pdf-image{
+    max-width:100%;border-radius:9px;
+    border:1px solid var(--line);margin-top:10px;
+}
+.badge{
+    display:inline-block;padding:5px 9px;
+    border-radius:7px;background:#263550;
+    font-size:11px;margin:6px 0;
+}
+.SUPPORTED{color:var(--green)}
+.CONTRADICTED{color:var(--red)}
+.UNVERIFIED{color:#facc15}
+.PARTIALLY_SUPPORTED{color:#fbbf24}
+.claim{
+    border:1px solid var(--line);border-radius:10px;
+    padding:13px;margin:10px 0;background:#0b1425;
+}
+.claim summary{cursor:pointer;font-weight:600;line-height:1.5}
+.claim p{line-height:1.6;color:#c4d1e7}
+.stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    margin:15px 0;
+}
+.stat{
+    background:#0b1425;border:1px solid var(--line);
+    border-radius:10px;padding:13px;
+}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.comparison>div{
+    min-width:0;background:#0b1425;
+    border:1px solid var(--line);border-radius:11px;
+    padding:14px;overflow-wrap:anywhere;
+}
+.comparison h3{font-size:14px}
+#pdfPages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+
+@media(max-width:850px){
+    .sidebar{
+        position:fixed;z-index:20;top:0;bottom:0;left:0;
+        transform:translateX(-105%);transition:.2s;
+    }
+    .sidebar.open{transform:translateX(0)}
+    #mobileMenu{display:inline-block!important}
+    .features{grid-template-columns:1fr}
+    .main-content{padding:14px}
+    .comparison{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    #pdfPages{grid-template-columns:1fr}
+    .nav-right a{display:none}
+    .hero{padding-top:65px}
+}
+#mobileMenu{display:none}
+</style>
+</head>
+
+<body>
+
+<!-- ===================================================
+     HOMEPAGE
+=================================================== -->
+
+<section id="homePage">
+
+    <nav class="nav">
+        <div class="brand">✦ Evolve<span>AI</span></div>
+
+        <div class="nav-right">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <button class="secondary" onclick="showAuth('login')">Login</button>
+            <button class="primary" onclick="showAuth('register')">Get Started</button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="eyebrow">✦ AI RESEARCH ENGINE</div>
+
+        <h1>
+            Think deeper.<br>
+            <span class="gradient">Verify everything.</span>
+        </h1>
+
+        <p>
+            Your AI research partner and intelligent debate assistant.
+            Explore ideas, inspect evidence, challenge assumptions,
+            and improve your answers.
+        </p>
+
+        <div class="hero-actions">
+            <button class="primary" onclick="showAuth('register')">
+                Get Started →
+            </button>
+
+            <button class="secondary" onclick="showAuth('login')">
+                I already have an account
+            </button>
+        </div>
+    </div>
+
+    <div class="features" id="features">
+
+        <div class="feature">
+            <div class="emoji">🔍</div>
+            <h3>Deep Research</h3>
+            <p>Search multiple queries and gather web evidence.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">⚖️</div>
+            <h3>Intelligent Debate</h3>
+            <p>Challenge assumptions and examine counterarguments.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">🛡️</div>
+            <h3>Fact Verification</h3>
+            <p>Check factual claims against retrieved evidence.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">📄</div>
+            <h3>PDF RAG</h3>
+            <p>Upload a PDF and retrieve relevant text passages.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">💬</div>
+            <h3>Conversation History</h3>
+            <p>Access your earlier research conversations.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">✨</div>
+            <h3>Answer Improvement</h3>
+            <p>Improve answers using your feedback.</p>
+        </div>
+
+    </div>
+
+    <footer id="about">EvolveAI · Research · Debate · Evidence · Verification</footer>
+</section>
+
+
+<!-- ===================================================
+     LOGIN / REGISTER
+=================================================== -->
+
+<section id="authPage" class="hidden">
+
+    <div class="auth-card">
+
+        <div class="brand">✦ Evolve<span>AI</span></div>
+
+        <div id="loginForm">
+
+            <h2>Welcome back</h2>
+            <p class="muted">Login to continue your research journey.</p>
+
+            <label>Username</label>
+            <input id="loginUsername" placeholder="Enter any username">
+
+            <label>Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter any password">
+
+            <button class="primary" onclick="login()">Login →</button>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <a onclick="showAuth('register')">Register</a>
+            </div>
+
+            <div class="auth-switch">
+                <a onclick="showHome()">← Back to homepage</a>
+            </div>
+
+        </div>
+
+        <div id="registerForm" class="hidden">
+
+            <h2>Create account</h2>
+            <p class="muted">Create your demo EvolveAI account.</p>
+
+            <label>Username</label>
+            <input id="registerUsername" placeholder="Choose a username">
+
+            <label>Password</label>
+            <input id="registerPassword" type="password" placeholder="Choose a password">
+
+            <label>Confirm password</label>
+            <input id="registerConfirm" type="password" placeholder="Confirm password">
+
+            <button class="primary" onclick="register()">Create Account →</button>
+
+            <div class="auth-switch">
+                Already registered?
+                <a onclick="showAuth('login')">Login</a>
+            </div>
+
+            <div class="auth-switch">
+                <a onclick="showHome()">← Back to homepage</a>
+            </div>
+
+        </div>
+
+        <p class="small" style="text-align:center;margin-top:20px">
+            Demo authentication only. Do not use a real or reused password.
+        </p>
+
+        <p class="status" id="authStatus"></p>
+
+    </div>
+</section>
+
+
+<!-- ===================================================
+     DASHBOARD
+=================================================== -->
+
+<section id="dashboard" class="hidden">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="side-brand">
+            <div class="brand">✦ Evolve<span>AI</span></div>
+            <button class="secondary" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <button class="primary new-chat" onclick="newChat()">
+            ＋ New Chat
+        </button>
+
+        <div class="history-heading">Previous Conversations</div>
+
+        <div id="historyList"></div>
+
+        <div class="user-box">
+            <div class="avatar" id="avatar">U</div>
+
+            <div class="user-info">
+                <strong id="userDisplay">User</strong>
+                <span class="small">Demo account</span>
+            </div>
+
+            <button class="secondary" onclick="logout()">Logout</button>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div style="display:flex;align-items:center;gap:12px">
+                <button id="mobileMenu" class="secondary" onclick="toggleSidebar()">☰</button>
+                <strong>Research Workspace</strong>
+            </div>
+
+            <span class="small">AI Research Engine · Online</span>
+
+        </div>
+
+
+        <div class="main-content">
+
+            <div class="welcome">
+                <h2>Welcome to EvolveAI ✦</h2>
+                <p class="muted">
+                    Research deeply. Debate intelligently. Verify every claim.
+                </p>
+            </div>
+
+
+            <!-- QUESTION -->
+
+            <div class="panel question-area">
+
+                <h2>What would you like to research?</h2>
+
+                <textarea
+                    id="question"
+                    placeholder="Ask anything... EvolveAI will research and verify the evidence."
+                ></textarea>
+
+                <div class="toolbar">
+
+                    <button class="secondary" onclick="startVoice()">🎙 Speak</button>
+                    <button class="secondary" onclick="readAnswer()">🔊 Read answer</button>
+                    <button class="secondary" onclick="stopSpeech()">⏹ Stop</button>
+
+                    <label class="secondary" for="pdf" style="cursor:pointer">
+                        ＋ Upload PDF
+                    </label>
+
+                    <input id="pdf" type="file" accept=".pdf,application/pdf" style="display:none">
+
+                    <button class="primary" id="askButton" onclick="research()">
+                        Research ↗
+                    </button>
+
+                </div>
+
+                <div class="toolbar">
+
+                    <label class="toggle">
+                        <input type="checkbox" id="debate" checked>
+                        Debate Mode
+                    </label>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="deepResearch">
+                        Deep Research
+                    </label>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="verifyFacts" checked>
+                        Independent Fact Verification
+                    </label>
+
+                </div>
+
+                <div class="status" id="status">Ready to research.</div>
+                <div class="small" id="pdfStatus">No PDF uploaded.</div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <section id="results" class="hidden">
+
+                <div class="panel">
+
+                    <h2>✦ AI Research Answer</h2>
+
+                    <div class="answer" id="answer"></div>
+
+                    <div class="result-actions">
+                        <button class="secondary" onclick="sendFeedback(1)">👍 Helpful</button>
+                        <button class="secondary" onclick="showImprove()">👎 Needs improvement</button>
+                        <button class="secondary" onclick="copyAnswer()">📋 Copy Answer</button>
+                    </div>
+
+                    <p class="small" id="notice"></p>
+
+                </div>
+
+
+                <!-- IMPROVEMENT -->
+
+                <div class="panel hidden" id="improvePanel">
+
+                    <h2>Improve this answer</h2>
+
+                    <p class="muted">
+                        Tell EvolveAI what needs to be improved.
+                    </p>
+
+                    <textarea
+                        id="improveFeedback"
+                        placeholder="Example: Explain in simpler words, add examples, correct missing details..."
+                    ></textarea>
+
+                    <div class="toolbar">
+                        <button class="primary" onclick="improveAnswer()">Improve Answer</button>
+                        <button class="secondary" onclick="hideImprove()">Cancel</button>
+                    </div>
+
+                    <div class="status" id="improveStatus"></div>
+
+                </div>
+
+
+                <!-- COMPARISON -->
+
+                <div class="panel hidden" id="comparisonPanel">
+
+                    <h2>Answer Improvement Report</h2>
+
+                    <div class="comparison">
+
+                        <div>
+                            <h3>Previous Answer</h3>
+                            <div class="answer" id="previousAnswer"></div>
+                        </div>
+
+                        <div>
+                            <h3>Improved Answer</h3>
+                            <div class="answer" id="improvedAnswer"></div>
+                        </div>
+
+                    </div>
+
+                    <h3 style="margin-top:20px">Changes Made</h3>
+                    <ul id="changesList"></ul>
+
+                    <button class="secondary" onclick="useImprovedAnswer()">
+                        Use Improved Answer
+                    </button>
+
+                </div>
+
+
+                <!-- CLAIM VERIFICATION -->
+
+                <div class="panel">
+
+                    <h2>🔍 Independent Claim Verification</h2>
+
+                    <p class="muted">
+                        Expand each claim to inspect its evidence and original source.
+                    </p>
+
+                    <div class="stats" id="verificationSummary"></div>
+                    <div id="claims"></div>
+
+                </div>
+
+
+                <!-- SOURCES -->
+
+                <div class="panel">
+
+                    <h2>🌐 Research Sources</h2>
+
+                    <p class="muted">
+                        Check whether each page was fully read or only a search snippet was available.
+                    </p>
+
+                    <div id="sources"></div>
+
+                </div>
+
+
+                <!-- PDF EVIDENCE -->
+
+                <div class="panel">
+
+                    <h2>📄 Retrieved PDF Evidence</h2>
+                    <div id="pdfEvidence"></div>
+
+                </div>
+
+
+                <!-- PDF SCREENSHOTS -->
+
+                <div class="panel">
+
+                    <h2>PDF Page Screenshots</h2>
+                    <div id="pdfPages"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- IMPROVEMENT HISTORY -->
+
+            <section class="panel">
+
+                <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+                    <h2>Improvement History</h2>
+                    <button class="secondary" onclick="loadImprovementHistory()">Refresh</button>
+                </div>
+
+                <div id="improvementHistory" class="muted">
+                    No improvement history loaded.
+                </div>
+
+            </section>
+
+            <footer>EvolveAI · Research · Debate · Evidence · Verification</footer>
+
+        </div>
+    </main>
+
+</section>
+
+
+<script>
+
+// ======================================================
+// 1. CONFIGURATION AND STATE
+// ======================================================
+
+const API = "http://127.0.0.1:8000";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = "";
+let currentConversation = "";
+let pdfText = "";
+let pdfScreenshots = [];
+let lastQuestion = "";
+let lastAnswer = "";
+let improvedAnswerText = "";
+let isResearching = false;
+
+
+// ======================================================
+// 2. PAGE NAVIGATION
+// ======================================================
+
+function showHome(){
+
+    $("homePage").classList.remove("hidden");
+    $("authPage").classList.add("hidden");
+    $("dashboard").classList.add("hidden");
+
+}
+
+function showAuth(mode){
+
+    $("homePage").classList.add("hidden");
+    $("authPage").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+
+    $("loginForm").classList.toggle("hidden", mode !== "login");
+    $("registerForm").classList.toggle("hidden", mode !== "register");
+
+    $("authStatus").textContent = "";
+
+}
+
+function showDashboard(){
+
+    $("homePage").classList.add("hidden");
+    $("authPage").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+
+    $("userDisplay").textContent = currentUser;
+    $("avatar").textContent = currentUser.charAt(0).toUpperCase();
+
+    loadConversations();
+    loadImprovementHistory();
+
+}
+
+function toggleSidebar(){
+    $("sidebar").classList.toggle("open");
+}
+
+
+// ======================================================
+// 3. API HELPER
+// ======================================================
+
+async function api(path, options = {}){
+
+    const response = await fetch(API + path, options);
+
+    const data = await response.json();
+
+    if(!response.ok){
+        throw new Error(data.detail || "Request failed.");
+    }
+
+    return data;
+
+}
+
+
+// ======================================================
+// 4. LOGIN
+// ======================================================
+
+async function login(){
+
+    const username = $("loginUsername").value.trim();
+    const password = $("loginPassword").value;
+
+    if(!username || !password){
+        $("authStatus").textContent = "Enter username and password.";
+        return;
+    }
+
+    try{
+
+        const data = await api("/api/login",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({username,password})
+        });
+
+        currentUser = data.username;
+
+        localStorage.setItem("evolveai_username",currentUser);
+
+        showDashboard();
+
+    }catch(error){
+
+        $("authStatus").textContent = error.message;
+
+    }
+
+}
+
+
+// ======================================================
+// 5. REGISTER
+// ======================================================
+
+async function register(){
+
+    const username = $("registerUsername").value.trim();
+    const password = $("registerPassword").value;
+    const confirm = $("registerConfirm").value;
+
+    if(!username || !password){
+        $("authStatus").textContent = "Enter username and password.";
+        return;
+    }
+
+    if(password !== confirm){
+        $("authStatus").textContent = "Passwords do not match.";
+        return;
+    }
+
+    try{
+
+        const data = await api("/api/register",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({username,password})
+        });
+
+        currentUser = data.username;
+
+        localStorage.setItem("evolveai_username",currentUser);
+
+        showDashboard();
+
+    }catch(error){
+
+        $("authStatus").textContent = error.message;
+
+    }
+
+}
+
+
+// ======================================================
+// 6. LOGOUT
+// ======================================================
+
+function logout(){
+
+    localStorage.removeItem("evolveai_username");
+
+    currentUser = "";
+    currentConversation = "";
+
+    stopSpeech();
+    showHome();
+
+}
+
+
+// ======================================================
+// 7. NEW CHAT
+// ======================================================
+
+function newChat(){
+
+    currentConversation = "";
+
+    $("question").value = "";
+    $("answer").textContent = "";
+    $("results").classList.add("hidden");
+
+    $("improvePanel").classList.add("hidden");
+    $("comparisonPanel").classList.add("hidden");
+
+    $("pdfStatus").textContent = "No PDF uploaded.";
+
+    pdfText = "";
+    pdfScreenshots = [];
+
+    $("pdf").value = "";
+
+    loadConversations();
+
+    if(window.innerWidth <= 850){
+        $("sidebar").classList.remove("open");
+    }
+
+}
+
+
+// ======================================================
+// 8. LOAD CONVERSATION LIST
+// ======================================================
+
+async function loadConversations(){
+
+    if(!currentUser) return;
+
+    try{
+
+        const data = await api(
+            "/api/conversations/" + encodeURIComponent(currentUser)
+        );
+
+        const container = $("historyList");
+        container.innerHTML = "";
+
+        if(!data.items.length){
+
+            container.textContent = "No previous conversations.";
+
+            return;
+        }
+
+        data.items.forEach(item => {
+
+            const row = document.createElement("div");
+            row.className = "history-item";
+
+            if(item.id === currentConversation){
+                row.classList.add("active");
+            }
+
+            const title = document.createElement("span");
+            title.className = "history-title";
+            title.textContent = item.title;
+
+            title.onclick = () => openConversation(item.id);
+
+            const del = document.createElement("button");
+            del.className = "history-delete";
+            del.textContent = "×";
+            del.title = "Delete conversation";
+
+            del.onclick = event => {
+                event.stopPropagation();
+                deleteConversation(item.id);
+            };
+
+            row.appendChild(title);
+            row.appendChild(del);
+
+            container.appendChild(row);
+
+        });
+
+    }catch(error){
+
+        $("historyList").textContent = error.message;
+
+    }
+
+}
+
+
+// ======================================================
+// 9. OPEN PREVIOUS CONVERSATION
+// ======================================================
+
+async function openConversation(id){
+
+    try{
+
+        const data = await api(
+            "/api/conversation/" +
+            encodeURIComponent(id) +
+            "?username=" +
+            encodeURIComponent(currentUser)
+        );
+
+        currentConversation = id;
+
+        $("results").classList.remove("hidden");
+        $("question").value = "";
+
+        $("claims").innerHTML = "";
+        $("sources").innerHTML = "";
+        $("pdfEvidence").innerHTML = "";
+        $("pdfPages").innerHTML = "";
+
+        let lastUserQuestion = "";
+        let lastAssistantAnswer = "";
+
+        data.messages.forEach(message => {
+
+            if(message.role === "user"){
+                lastUserQuestion = message.content;
+            }
+
+            if(message.role === "assistant"){
+                lastAssistantAnswer = message.content;
+            }
+
+        });
+
+        lastQuestion = lastUserQuestion;
+        lastAnswer = lastAssistantAnswer;
+
+        $("answer").textContent = lastAnswer;
+
+        $("status").textContent = "Previous conversation loaded.";
+
+        $("notice").textContent =
+            "Previous answer loaded. Research evidence cards are generated during a new research run.";
+
+        loadConversations();
+
+        if(window.innerWidth <= 850){
+            $("sidebar").classList.remove("open");
+        }
+
+    }catch(error){
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// ======================================================
+// 10. DELETE CONVERSATION
+// ======================================================
+
+async function deleteConversation(id){
+
+    if(!confirm("Delete this conversation?")) return;
+
+    try{
+
+        await api(
+            "/api/conversation/" +
+            encodeURIComponent(id) +
+            "?username=" +
+            encodeURIComponent(currentUser),
+            {method:"DELETE"}
+        );
+
+        if(currentConversation === id){
+            newChat();
+        }
+
+        loadConversations();
+
+    }catch(error){
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// ======================================================
+// 11. RESEARCH
+// ======================================================
+
+async function research(){
+
+    const question = $("question").value.trim();
+
+    if(!question){
+        $("status").textContent = "Please enter a question.";
+        return;
+    }
+
+    if(isResearching) return;
+
+    isResearching = true;
+
+    lastQuestion = question;
+
+    $("askButton").disabled = true;
+    $("askButton").textContent = "Researching...";
+
+    $("results").classList.remove("hidden");
+
+    $("answer").textContent = "";
+    $("claims").innerHTML = "";
+    $("sources").innerHTML = "";
+    $("pdfEvidence").innerHTML = "";
+    $("pdfPages").innerHTML = "";
+    $("verificationSummary").innerHTML = "";
+
+    $("improvePanel").classList.add("hidden");
+    $("comparisonPanel").classList.add("hidden");
+
+    $("status").textContent =
+        "Searching sources, reading evidence and generating answer...";
+
+    try{
+
+        const payload = {
+            query:question,
+            username:currentUser,
+            conversation_id:currentConversation,
+            pdf_text:pdfText,
+            debate:$("debate").checked,
+            deep_research:$("deepResearch").checked,
+            verify_facts:$("verifyFacts").checked
+        };
+
+        const data = await api("/api/chat",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(payload)
+        });
+
+        currentConversation = data.conversation_id;
+        lastAnswer = data.answer || "";
+
+        $("answer").textContent = lastAnswer;
+        $("notice").textContent = data.note || "";
+
+        displayVerification(data.verification);
+        displaySources(data.sources || []);
+        displayPdfEvidence(data.pdf_evidence || []);
+        displayPdfScreenshots();
+
+        $("status").textContent = "Research completed successfully.";
+
+        loadConversations();
+
+    }catch(error){
+
+        $("status").textContent = "Error: " + error.message;
+
+    }finally{
+
+        isResearching = false;
+
+        $("askButton").disabled = false;
+        $("askButton").textContent = "Research ↗";
+
+    }
+
+}
+
+
+// ======================================================
+// 12. FACT VERIFICATION DISPLAY
+// ======================================================
+
+function displayVerification(verification){
+
+    const summaryBox = $("verificationSummary");
+    const claimsBox = $("claims");
+
+    summaryBox.innerHTML = "";
+    claimsBox.innerHTML = "";
+
+    if(!verification){
+        claimsBox.textContent = "Verification unavailable.";
+        return;
+    }
+
+    const summary = verification.summary || {};
+
+    const items = [
+        ["Supported",summary.SUPPORTED || 0],
+        ["Partially supported",summary.PARTIALLY_SUPPORTED || 0],
+        ["Contradicted",summary.CONTRADICTED || 0],
+        ["Unverified",summary.UNVERIFIED || 0]
+    ];
+
+    items.forEach(([label,value]) => {
+
+        const card = document.createElement("div");
+        card.className = "stat";
+
+        const name = document.createElement("span");
+        name.className = "small";
+        name.textContent = label;
+
+        const number = document.createElement("strong");
+        number.textContent = value;
+
+        card.appendChild(name);
+        card.appendChild(number);
+
+        summaryBox.appendChild(card);
+
+    });
+
+    const claims = verification.claims || [];
+
+    if(!claims.length){
+        claimsBox.textContent =
+            "No factual claims were extracted for verification.";
+        return;
+    }
+
+    claims.forEach(item => {
+
+        const details = document.createElement("details");
+        details.className = "claim";
+
+        const summary = document.createElement("summary");
+        summary.textContent = item.claim;
+
+        const badge = document.createElement("span");
+        badge.className = "badge " + item.status;
+        badge.textContent = (item.status || "UNVERIFIED").replaceAll("_"," ");
+
+        const explanation = document.createElement("p");
+        explanation.textContent = item.explanation || "No explanation available.";
+
+        details.appendChild(summary);
+        details.appendChild(badge);
+        details.appendChild(explanation);
+
+        const evidence = item.evidence || [];
+
+        if(!evidence.length){
+
+            const noEvidence = document.createElement("p");
+            noEvidence.textContent = "No exact supporting quotation was matched.";
+            details.appendChild(noEvidence);
+
+        }
+
+        evidence.forEach(ev => {
+
+            const box = document.createElement("div");
+            box.className = "source";
+
+            const title = document.createElement("strong");
+            title.textContent = ev.source_id + " · " + (ev.title || "Evidence");
+
+            const quote = document.createElement("p");
+            quote.textContent = '"' + ev.quote + '"';
+
+            box.appendChild(title);
+            box.appendChild(quote);
+
+            if(ev.page){
+                const page = document.createElement("p");
+                page.textContent = "PDF page: " + ev.page;
+                box.appendChild(page);
+            }
+
+            if(ev.url){
+
+                const link = document.createElement("a");
+                link.href = ev.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "Open original source ↗";
+
+                box.appendChild(link);
+
+            }
+
+            details.appendChild(box);
+
+        });
+
+        claimsBox.appendChild(details);
+
+    });
+
+}
+
+
+// ======================================================
+// 13. SOURCES
+// ======================================================
+
+function displaySources(sources){
+
+    const container = $("sources");
+    container.innerHTML = "";
+
+    if(!sources.length){
+        container.textContent = "No web sources returned.";
+        return;
+    }
+
+    sources.forEach(source => {
+
+        const card = document.createElement("div");
+        card.className = "source";
+
+        const title = document.createElement("h3");
+        title.textContent = source.title;
+
+        const status = document.createElement("span");
+        status.className = "badge";
+        status.textContent = source.read_status || "READ STATUS UNKNOWN";
+
+        const snippet = document.createElement("p");
+        snippet.textContent = source.snippet || "No search description available.";
+
+        const link = document.createElement("a");
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open original source ↗";
+
+        card.appendChild(title);
+        card.appendChild(status);
+        card.appendChild(snippet);
+        card.appendChild(link);
+
+        if(source.screenshot && source.screenshot.image){
+
+            const image = document.createElement("img");
+            image.src = source.screenshot.image;
+            image.alt = "Website screenshot";
+            image.loading = "lazy";
+
+            card.appendChild(image);
+
+        }
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// ======================================================
+// 14. PDF UPLOAD
+// ======================================================
+
+$("pdf").addEventListener("change",async function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    if(file.type !== "application/pdf"){
+        $("pdfStatus").textContent = "Please select a PDF file.";
+        return;
+    }
+
+    $("pdfStatus").textContent = "Uploading and extracting PDF...";
+
+    const form = new FormData();
+    form.append("file",file);
+
+    try{
+
+        const response = await fetch(API + "/api/upload",{
+            method:"POST",
+            body:form
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.detail || "PDF upload failed.");
+        }
+
+        pdfText = data.text || "";
+        pdfScreenshots = data.screenshots || [];
+
+        $("pdfStatus").textContent =
+            file.name + " · " + data.pages +
+            " pages uploaded. " +
+            (data.warning || "");
+
+    }catch(error){
+
+        $("pdfStatus").textContent = "PDF error: " + error.message;
+
+    }
+
+});
+
+
+// ======================================================
+// 15. PDF EVIDENCE
+// ======================================================
+
+function displayPdfEvidence(items){
+
+    const container = $("pdfEvidence");
+    container.innerHTML = "";
+
+    if(!items.length){
+        container.textContent = "No PDF evidence used for this answer.";
+        return;
+    }
+
+    items.forEach(item => {
+
+        const box = document.createElement("div");
+        box.className = "source";
+
+        const title = document.createElement("strong");
+        title.textContent = "PDF Page " + (item.page || "Unknown");
+
+        const text = document.createElement("p");
+        text.textContent = item.text;
+
+        box.appendChild(title);
+        box.appendChild(text);
+
+        container.appendChild(box);
+
+    });
+
+}
+
+
+function displayPdfScreenshots(){
+
+    const container = $("pdfPages");
+    container.innerHTML = "";
+
+    if(!pdfScreenshots.length){
+        container.textContent = "No PDF page screenshots available.";
+        return;
+    }
+
+    pdfScreenshots.forEach(item => {
+
+        const box = document.createElement("div");
+        box.className = "source";
+
+        const title = document.createElement("strong");
+        title.textContent = "Page " + item.page;
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.className = "pdf-image";
+        image.alt = "PDF page " + item.page;
+        image.loading = "lazy";
+
+        box.appendChild(title);
+        box.appendChild(image);
+
+        container.appendChild(box);
+
+    });
+
+}
+
+
+// ======================================================
+// 16. FEEDBACK
+// ======================================================
+
+async function sendFeedback(rating){
+
+    if(!lastAnswer || !lastQuestion) return;
+
+    try{
+
+        await api("/api/feedback",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                question:lastQuestion,
+                answer:lastAnswer,
+                rating:rating
+            })
+        });
+
+        $("notice").textContent = "Thank you! Feedback recorded.";
+
+    }catch(error){
+
+        $("notice").textContent = error.message;
+
+    }
+
+}
+
+
+// ======================================================
+// 17. IMPROVE ANSWER
+// ======================================================
+
+function showImprove(){
+    $("improvePanel").classList.remove("hidden");
+}
+
+function hideImprove(){
+    $("improvePanel").classList.add("hidden");
+}
+
+async function improveAnswer(){
+
+    const feedback = $("improveFeedback").value.trim();
+
+    if(feedback.length < 3){
+        $("improveStatus").textContent = "Please enter more detailed feedback.";
+        return;
+    }
+
+    if(!lastAnswer){
+        $("improveStatus").textContent = "No answer available to improve.";
+        return;
+    }
+
+    $("improveStatus").textContent = "Generating improved answer...";
+
+    try{
+
+        const data = await api("/api/improve",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                question:lastQuestion,
+                previous_answer:lastAnswer,
+                feedback:feedback
+            })
+        });
+
+        improvedAnswerText = data.improved_answer;
+
+        $("previousAnswer").textContent = data.previous_answer;
+        $("improvedAnswer").textContent = data.improved_answer;
+
+        const list = $("changesList");
+        list.innerHTML = "";
+
+        (data.changes_made || []).forEach(change => {
+
+            const li = document.createElement("li");
+            li.textContent = change;
+            list.appendChild(li);
+
+        });
+
+        $("comparisonPanel").classList.remove("hidden");
+        $("improvePanel").classList.add("hidden");
+
+        $("improveStatus").textContent = "Answer improved.";
+
+        loadImprovementHistory();
+
+    }catch(error){
+
+        $("improveStatus").textContent = error.message;
+
+    }
+
+}
+
+
+function useImprovedAnswer(){
+
+    if(!improvedAnswerText) return;
+
+    lastAnswer = improvedAnswerText;
+    $("answer").textContent = improvedAnswerText;
+
+    $("comparisonPanel").classList.add("hidden");
+
+}
+
+
+// ======================================================
+// 18. IMPROVEMENT HISTORY
+// ======================================================
+
+async function loadImprovementHistory(){
+
+    try{
+
+        const data = await api("/api/improvements");
+
+        const container = $("improvementHistory");
+        container.innerHTML = "";
+
+        if(!data.items.length){
+            container.textContent = "No improvement history yet.";
+            return;
+        }
+
+        data.items.forEach(item => {
+
+            const box = document.createElement("div");
+            box.className = "source";
+
+            const title = document.createElement("strong");
+            title.textContent = item.question;
+
+            const date = document.createElement("p");
+            date.className = "small";
+            date.textContent = item.created_at;
+
+            const button = document.createElement("button");
+            button.className = "secondary";
+            button.textContent = "View comparison";
+
+            button.onclick = () => {
+
+                $("previousAnswer").textContent = item.previous_answer;
+                $("improvedAnswer").textContent = item.improved_answer;
+
+                const list = $("changesList");
+                list.innerHTML = "";
+
+                (item.changes_made || []).forEach(change => {
+                    const li = document.createElement("li");
+                    li.textContent = change;
+                    list.appendChild(li);
+                });
+
+                improvedAnswerText = item.improved_answer;
+
+                $("comparisonPanel").classList.remove("hidden");
+
+                window.scrollTo({
+                    top:$("comparisonPanel").offsetTop,
+                    behavior:"smooth"
+                });
+
+            };
+
+            box.appendChild(title);
+            box.appendChild(date);
+            box.appendChild(button);
+
+            container.appendChild(box);
+
+        });
+
+    }catch(error){
+
+        $("improvementHistory").textContent = error.message;
+
+    }
+
+}
+
+
+// ======================================================
+// 19. COPY ANSWER
+// ======================================================
+
+async function copyAnswer(){
+
+    if(!lastAnswer) return;
+
+    try{
+
+        await navigator.clipboard.writeText(lastAnswer);
+        $("notice").textContent = "Answer copied.";
+
+    }catch(error){
+
+        $("notice").textContent = "Copy failed. Select the answer manually.";
+
+    }
+
+}
+
+
+// ======================================================
+// 20. VOICE INPUT
+// ======================================================
+
+function startVoice(){
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition){
+        alert("Voice input is not supported in this browser.");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+
+    recognition.onresult = event => {
+        $("question").value += " " + event.results[0][0].transcript;
+    };
+
+    recognition.onerror = event => {
+        $("status").textContent = "Voice error: " + event.error;
+    };
+
+    recognition.start();
+
+}
+
+
+// ======================================================
+// 21. READ ANSWER ALOUD
+// ======================================================
+
+function cleanForSpeech(text){
+
+    return text
+        .replace(/```[\s\S]*?```/g," ")
+        .replace(/https?:\/\/\S+/g," ")
+        .replace(/\[[^\]]*\]/g," ")
+        .replace(/[#*_`~>|]/g," ")
+        .replace(/[^\p{L}\p{N}\s.,!?;:'"()-]/gu," ")
+        .replace(/\s+/g," ")
+        .trim();
+
+}
+
+function readAnswer(){
+
+    if(!lastAnswer){
+        alert("No answer available.");
+        return;
+    }
+
+    if(!("speechSynthesis" in window)){
+        alert("Text-to-speech is not supported.");
+        return;
+    }
+
+    stopSpeech();
+
+    const cleanText = cleanForSpeech(lastAnswer);
+
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+
+    utterance.lang = "en-IN";
+    utterance.rate = 1;
+
+    speechSynthesis.speak(utterance);
+
+}
+
+function stopSpeech(){
+
+    if("speechSynthesis" in window){
+        speechSynthesis.cancel();
+    }
+
+}
+
+
+// ======================================================
+// 22. STARTUP
+// ======================================================
+
+window.addEventListener("DOMContentLoaded",()=>{
+
+    const savedUser = localStorage.getItem("evolveai_username");
+
+    if(savedUser){
+
+        currentUser = savedUser;
+        showDashboard();
+
+    }else{
+
+        showHome();
+
+    }
+
+});
+
+$("question").addEventListener("keydown",event=>{
+
+    if(event.key === "Enter" && (event.ctrlKey || event.metaKey)){
+        research();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
