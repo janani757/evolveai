@@ -1,3 +1,4 @@
+
 import os
 import re
 import json
@@ -54,9 +55,17 @@ app = FastAPI(
     version="3.0.0"
 )
 
+# CORS CONFIGURATION
+# Allow the deployed Vercel frontend and local development.
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://evolveai-7g2i.vercel.app",
+        "http://localhost:5500",
+        "http://127.0.0.1:8000",
+        "http://localhost:8000"
+    ],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
