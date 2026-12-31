@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -255,9 +256,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 <body>
 
-<!-- ===================================================
-     HOMEPAGE
-=================================================== -->
+<!-- HOMEPAGE -->
 
 <section id="homePage">
 
@@ -341,9 +340,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </section>
 
 
-<!-- ===================================================
-     LOGIN / REGISTER
-=================================================== -->
+<!-- LOGIN / REGISTER -->
 
 <section id="authPage" class="hidden">
 
@@ -412,9 +409,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </section>
 
 
-<!-- ===================================================
-     DASHBOARD
-=================================================== -->
+<!-- DASHBOARD -->
 
 <section id="dashboard" class="hidden">
 
@@ -470,8 +465,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
                 </p>
             </div>
 
-
-            <!-- QUESTION -->
 
             <div class="panel question-area">
 
@@ -546,8 +539,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
                 </div>
 
 
-                <!-- IMPROVEMENT -->
-
                 <div class="panel hidden" id="improvePanel">
 
                     <h2>Improve this answer</h2>
@@ -570,8 +561,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
                 </div>
 
-
-                <!-- COMPARISON -->
 
                 <div class="panel hidden" id="comparisonPanel">
 
@@ -601,8 +590,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
                 </div>
 
 
-                <!-- CLAIM VERIFICATION -->
-
                 <div class="panel">
 
                     <h2>🔍 Independent Claim Verification</h2>
@@ -617,8 +604,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
                 </div>
 
 
-                <!-- SOURCES -->
-
                 <div class="panel">
 
                     <h2>🌐 Research Sources</h2>
@@ -632,8 +617,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
                 </div>
 
 
-                <!-- PDF EVIDENCE -->
-
                 <div class="panel">
 
                     <h2>📄 Retrieved PDF Evidence</h2>
@@ -641,8 +624,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
                 </div>
 
-
-                <!-- PDF SCREENSHOTS -->
 
                 <div class="panel">
 
@@ -653,8 +634,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
             </section>
 
-
-            <!-- IMPROVEMENT HISTORY -->
 
             <section class="panel">
 
@@ -683,7 +662,8 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 // 1. CONFIGURATION AND STATE
 // ======================================================
 
-const API = "http://127.0.0.1:8000";
+// DEPLOYED RENDER BACKEND URL
+const API = "https://evolveai-f1qe.onrender.com";
 
 const $ = id => document.getElementById(id);
 
